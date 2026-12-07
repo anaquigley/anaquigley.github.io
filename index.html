@@ -1,3 +1,125 @@
 <link rel="stylesheet" href="style.css">
 <img src="images/photo.jpg">
-<script src="script.js"></script>
+<script src="script.js" defer></script>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Between the Pages | Reading Tracker</title>
+
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+
+
+  <header class="site-header">
+    <div class="brand">
+    
+      <img src="images/booklogo.png" alt="Between the Pages logo" class="logo">
+      <h1>Between the Pages</h1>
+    </div>
+
+    <nav class="tabs" aria-label="Main sections">
+      <button class="tab-btn active" data-section="home">Home</button>
+      <button class="tab-btn" data-section="library">My Library</button>
+      <button class="tab-btn" data-section="add">Add a Book</button>
+    </nav>
+  </header>
+
+  <main>
+
+   
+    <section id="home" class="section active">
+  
+      <div class="hero">
+<img src="images/library.jpg" alt="A cozy reading nook with a stack of books" class="hero-img">        <div class="hero-text">
+          <h2>Your reading, all in one place.</h2>
+          <p>Track what you've finished, what you're reading, and what's next.</p>
+        </div>
+      </div>
+
+      <h3>Reading Overview</h3>
+      <div class="stats-grid">
+        <div class="stat-card"><span id="stat-total" class="stat-number">0</span><span>Total Books</span></div>
+        <div class="stat-card"><span id="stat-reading" class="stat-number">0</span><span>Reading</span></div>
+        <div class="stat-card"><span id="stat-finished" class="stat-number">0</span><span>Finished</span></div>
+        <div class="stat-card"><span id="stat-want" class="stat-number">0</span><span>Want to Read</span></div>
+        <div class="stat-card"><span id="stat-rating" class="stat-number">0</span><span>Avg. Rating</span></div>
+      </div>
+
+      <h3>Currently Reading</h3>
+      <ul id="reading-list" class="reading-list"></ul>
+
+    
+      <div class="next-read">
+        <h3>Can't decide what to read?</h3>
+        <button id="random-btn" class="btn">Pick my next read</button>
+        <p id="random-result" class="random-result"></p>
+      </div>
+    </section>
+
+
+    <section id="library" class="section">
+      <h2>My Library</h2>
+
+      <div class="toolbar">
+   
+        <input type="text" id="search-input" placeholder="Search by title or author..." aria-label="Search books">
+
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="Reading">Reading</button>
+          <button class="filter-btn" data-filter="Finished">Finished</button>
+          <button class="filter-btn" data-filter="Want to Read">Want to Read</button>
+        </div>
+      </div>
+
+      <p id="empty-message" class="empty-message" hidden>
+        <img src="images/empty-shelf.png" alt="" class="empty-img">
+        No books found. Try a different filter or add a new book!
+      </p>
+
+      <div id="book-grid" class="book-grid"></div>
+    </section>
+
+
+    <section id="add" class="section">
+      <h2>Add a Book</h2>
+
+      <form id="book-form" class="book-form">
+        <label for="title-input">Title</label>
+        <input type="text" id="title-input" required placeholder="e.g. The Hobbit">
+
+        <label for="author-input">Author</label>
+        <input type="text" id="author-input" required placeholder="e.g. J.R.R. Tolkien">
+
+        <label for="pages-input">Total Pages</label>
+        <input type="number" id="pages-input" min="1" required placeholder="e.g. 310">
+
+        <label for="status-select">Reading Status</label>
+        <select id="status-select">
+          <option value="Want to Read">Want to Read</option>
+          <option value="Reading">Reading</option>
+          <option value="Finished">Finished</option>
+        </select>
+
+        <label for="cover-input">Cover Image URL (optional)</label>
+        <input type="url" id="cover-input" placeholder="https://... (leave blank for default cover)">
+
+        <button type="submit" class="btn">Add to Library</button>
+        <p id="form-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Between the Pages &copy; 2026</p>
+  </footer>
+
+</body>
+</html>
